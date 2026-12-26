@@ -16,5 +16,7 @@ jobs:
           java-version: '21'
       - name: Compile and run domain tests
         run: bash scripts/test.sh
+      - name: Check audit CLI input and reconciliation cases
+        run: bash scripts/test-audit.sh
       - name: Run example
         run: bash scripts/demo.sh

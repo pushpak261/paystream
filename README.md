@@ -23,6 +23,17 @@ flowchart LR
     F --> G[GET account activity]
 ```
 
+## Verify a journal without a database
+
+The [offline audit command](docs/journal-audit.md) checks a standalone transfer journal against opening and closing balances. It gives Java developers a small, repeatable way to test duplicate postings, missing credits and balance drift with synthetic data.
+
+```bash
+# Java 21 JDK and Bash
+bash scripts/audit.sh INR examples/audit/opening.tsv examples/audit/journal.tsv examples/audit/closing.tsv
+```
+
+[Sample files](examples/audit/) · [CLI checks](scripts/test-audit.sh) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+
 ## Who can move funds?
 
 The Spring API requires a bearer token. Customers can read and debit only their own account. The auditor can inspect both accounts but cannot submit transfers. [Access rules and curl examples](spring-api/README.md#who-can-access-the-api) include a denied request you can reproduce locally.
